@@ -1,0 +1,57 @@
+{
+  "title": "公牛 D3 充电桩 MQTT 网关",
+  "config": {
+    "step": {
+      "user": {
+        "title": "登录公牛智家",
+        "description": "账号仅由 Home Assistant 用于云辅助 BLE 握手。",
+        "data": {"username": "手机号", "password": "密码"}
+      },
+      "device": {
+        "title": "选择 D3-B32EB 充电桩",
+        "description": "每个配置条目只添加一台 PID 309 设备。",
+        "data": {"iot_id": "充电桩"}
+      },
+      "reauth_confirm": {
+        "title": "重新登录公牛智家",
+        "data": {"username": "手机号", "password": "密码"}
+      }
+    },
+    "error": {
+      "invalid_auth": "手机号或密码错误",
+      "connection_failed": "无法连接公牛智家服务器",
+      "no_supported_devices": "该账号内没有 PID 309 D3-B32EB 充电桩",
+      "device_not_in_account": "该账号无权访问此前选择的充电桩"
+    },
+    "abort": {
+      "already_configured": "这台充电桩已经配置",
+      "mqtt_not_configured": "请先配置 Home Assistant MQTT 集成",
+      "reauth_successful": "重新认证成功"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {"name": "网关连通性"},
+      "gun_connected": {"name": "充电枪"}
+    },
+    "select": {
+      "charge_mode": {
+        "name": "充电模式",
+        "state": {"plug_and_charge": "即插即充", "automatic_start": "无感启充"}
+      }
+    },
+    "sensor": {
+      "work_state": {"name": "充电状态"},
+      "charging_time": {"name": "充电时长"},
+      "voltage": {"name": "电压"},
+      "current": {"name": "电流"},
+      "power": {"name": "功率"},
+      "energy": {"name": "本次充电量"},
+      "mainboard_temperature": {"name": "主板温度"},
+      "slot_temperature": {"name": "插座温度"},
+      "gun_temperature": {"name": "枪头温度"},
+      "fault": {"name": "故障信息"}
+    },
+    "switch": {"charging": {"name": "充电"}}
+  }
+}

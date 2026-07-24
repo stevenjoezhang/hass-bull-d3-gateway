@@ -1,0 +1,70 @@
+{
+  "title": "Bull D3 MQTT Gateway",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Log in to MosHome",
+        "description": "The account is used only by Home Assistant for the cloud-assisted BLE handshake.",
+        "data": {
+          "username": "Phone number",
+          "password": "Password"
+        }
+      },
+      "device": {
+        "title": "Select a D3-B32EB charger",
+        "description": "Exactly one PID 309 charger is added by this config entry.",
+        "data": {
+          "iot_id": "Charger"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate MosHome",
+        "data": {
+          "username": "Phone number",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Incorrect phone number or password",
+      "connection_failed": "Could not communicate with MosHome",
+      "no_supported_devices": "No PID 309 D3-B32EB charger was found in this account",
+      "device_not_in_account": "The selected charger is not available to this account"
+    },
+    "abort": {
+      "already_configured": "This charger is already configured",
+      "mqtt_not_configured": "Configure Home Assistant MQTT before adding this integration",
+      "reauth_successful": "Reauthentication was successful"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {"name": "Gateway connectivity"},
+      "gun_connected": {"name": "Charging gun"}
+    },
+    "select": {
+      "charge_mode": {
+        "name": "Charge mode",
+        "state": {
+          "plug_and_charge": "Plug and charge",
+          "automatic_start": "Automatic start"
+        }
+      }
+    },
+    "sensor": {
+      "work_state": {"name": "Charging state"},
+      "charging_time": {"name": "Charging time"},
+      "voltage": {"name": "Voltage"},
+      "current": {"name": "Current"},
+      "power": {"name": "Power"},
+      "energy": {"name": "Session energy"},
+      "mainboard_temperature": {"name": "Mainboard temperature"},
+      "slot_temperature": {"name": "Socket temperature"},
+      "gun_temperature": {"name": "Gun temperature"},
+      "fault": {"name": "Fault"}
+    },
+    "switch": {
+      "charging": {"name": "Charging"}
+    }
+  }
+}

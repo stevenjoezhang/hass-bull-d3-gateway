@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Local ESPHome configuration contains the real charger DN.
+esphome/d3_b32eb_gateway.yaml
+esphome/.esphome/
+esphome/secrets.yaml

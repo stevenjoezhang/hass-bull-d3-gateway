@@ -1,0 +1,51 @@
+substitutions:
+  # 必须与 HA 配置流程显示的 DN 完全相同。
+  charger_dn: "C411E0533F92"
+  charger_mac: "C4:11:E0:53:3F:92"
+
+esphome:
+  name: bull-d3-gateway
+  friendly_name: Bull D3 Gateway
+
+esp32:
+  # 本项目只支持 ESP32-C3。若使用其他 C3 开发板，可改为其准确的
+  # PlatformIO board ID，但不要改成经典 ESP32 的 esp32dev。
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [bull_d3_gateway]
+
+# C3 的 GPIO20/21 留给 DTU；调试日志改走芯片内置 USB Serial/JTAG。
+logger:
+  level: INFO
+  hardware_uart: USB_SERIAL_JTAG
+
+uart:
+  id: dtu_uart
+  tx_pin: GPIO21
+  rx_pin: GPIO20
+  baud_rate: 115200
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+  rx_buffer_size: 2048
+
+esp32_ble_tracker:
+  scan_parameters:
+    active: true
+
+ble_client:
+  - id: charger_ble
+    mac_address: ${charger_mac}
+    auto_connect: true
+
+bull_d3_gateway:
+  id: d3_gateway
+  uart_id: dtu_uart
+  ble_client_id: charger_ble
+  device_name: ${charger_dn}
