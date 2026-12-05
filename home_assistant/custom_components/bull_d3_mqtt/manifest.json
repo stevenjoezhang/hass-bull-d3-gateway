@@ -8,6 +8,6 @@
   ],
   "documentation": "https://github.com/stevenjoezhang/hass-bull-d3-gateway",
   "iot_class": "cloud_push",
-  "version": "0.1.0",
-  "issue_tracker": "https://github.com/stevenjoezhang/hass-bull-d3-gateway/issues"
+  "issue_tracker": "https://github.com/stevenjoezhang/hass-bull-d3-gateway/issues",
+  "version": "0.1.0"
 }
