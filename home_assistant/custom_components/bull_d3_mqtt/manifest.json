@@ -3,9 +3,11 @@
   "name": "Bull D3 MQTT Gateway",
   "codeowners": [],
   "config_flow": true,
-  "dependencies": ["mqtt"],
+  "dependencies": [
+    "mqtt"
+  ],
   "documentation": "https://github.com/stevenjoezhang/hass-bull-d3-gateway",
   "iot_class": "cloud_push",
-  "requirements": ["cryptography>=42.0.0"],
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "issue_tracker": "https://github.com/stevenjoezhang/hass-bull-d3-gateway/issues"
 }
